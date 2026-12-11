@@ -1,0 +1,54 @@
+name: Publish FokusZeit v1.4.4
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v1.4.4.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Prepare temporary embedded test payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cmd/fokuszeit-setup/payload | Out-Null
+          [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'cmd/fokuszeit-setup/payload/FokusZeit.exe'), [byte[]](0x4D,0x5A))
+      - name: Run tests on Windows
+        shell: pwsh
+        run: go test ./...
+      - name: Verify version and taskbar resources
+        shell: pwsh
+        run: |
+          if (-not (Select-String -Path main.go -SimpleMatch 'const appVersion = "1.4.4"')) { throw 'Incorrect app version' }
+          if (-not (Select-String -Path cmd/fokuszeit-setup/main_windows.go -SimpleMatch 'const version = "1.4.4"')) { throw 'Incorrect installer version' }
+          if (-not (Test-Path web/favicon-v144.ico)) { throw 'Taskbar favicon missing' }
+          if (-not (Test-Path taskbar_icon_windows.go)) { throw 'Native Chromium taskbar icon fix missing' }
+          if (Select-String -Path web/index.html -SimpleMatch 'Ein Schritt nach dem anderen.') { throw 'Removed footer tagline still present' }
+      - name: Build Windows installer
+        shell: pwsh
+        run: ./build_windows.ps1
+      - name: Verify installer checksum
+        shell: pwsh
+        run: |
+          $hash=(Get-FileHash -LiteralPath dist/FokusZeit-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expected=(Get-Content dist/SHA256SUMS.txt -Raw).Split(' ')[0].Trim().ToLowerInvariant()
+          if($hash -ne $expected){throw 'SHA256 mismatch'}
+      - name: Publish v1.4.4 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.4.4
+          target_commitish: main
+          name: FokusZeit v1.4.4
+          body_path: RELEASE_NOTES_1.4.4.md
+          draft: false
+          prerelease: false
+          files: |
+            dist/FokusZeit-Setup.exe
+            dist/SHA256SUMS.txt
