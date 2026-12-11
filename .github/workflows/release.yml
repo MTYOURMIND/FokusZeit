@@ -7,32 +7,33 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Prepare temporary embedded installer payload for Windows tests
+      - name: Prepare temporary embedded installer payload for tests
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force cmd/fokuszeit-setup/payload | Out-Null
           [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'cmd/fokuszeit-setup/payload/FokusZeit.exe'), [byte[]](0x4D, 0x5A))
-      - name: Test
+      - name: Run all Go tests
         shell: pwsh
         run: go test ./...
-      - name: Verify version tag matches source
+      - name: Verify release version
         shell: pwsh
         run: |
-          $tag='${{ github.ref_name }}'
-          if ($tag -ne 'v1.4.2') { throw "Source version 1.4.2 does not match $tag. Update version constants before tagging." }
-      - name: Build Windows installer
+          $tag = '${{ github.ref_name }}'
+          if ($tag -ne 'v1.4.3') { throw "Expected v1.4.3, got $tag. Update the release script for future versions." }
+      - name: Build checksum-verified Windows installer
         shell: pwsh
         run: ./build_windows.ps1
-      - name: Publish release and binary
+      - name: Publish release and installer
         uses: softprops/action-gh-release@v2
         with:
           name: FokusZeit ${{ github.ref_name }}
-          generate_release_notes: true
+          body_path: RELEASE_NOTES_1.4.3.md
           files: |
             dist/FokusZeit-Setup.exe
             dist/SHA256SUMS.txt

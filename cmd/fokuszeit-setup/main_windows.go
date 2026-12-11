@@ -28,7 +28,7 @@ import (
 //go:embed payload/FokusZeit.exe
 var payload embed.FS
 
-const version = "1.4.2"
+const version = "1.4.3"
 
 var expectedSHA256 = "" // injected by build script
 var legacySHA256 = map[string]bool{

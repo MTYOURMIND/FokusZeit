@@ -27,7 +27,7 @@ import (
 //go:embed web/*
 var webFiles embed.FS
 
-const appVersion = "1.4.2"
+const appVersion = "1.4.3"
 
 type runtimeInfo struct {
 	URL        string `json:"url"`

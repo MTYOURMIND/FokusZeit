@@ -1,17 +1,19 @@
 # FokusZeit
 
+![FokusZeit v1.4.3 desktop preview](docs/FokusZeit-v1.4.3.png)
+
 **A calm, offline-first focus timer and task planner for Windows, by MTYOURMIND.**
 
 FokusZeit puts your timer first. It includes a countdown, stopwatch, Pomodoro mode, a mini window with always-on-top, notes, deadline-based tasks, a history of your focus sessions, and backup/restore. There are no accounts, subscriptions, advertisements, group features, or online service requirements for daily use.
 
 **Publisher:** MTYOURMIND  
-**Current version:** 1.4.2  
+**Current version:** 1.4.3  
 **Interface language on a fresh install:** English; six-language interface with immediate preview, Save to persist, Cancel to restore your previous selection.  
 **Windows:** Windows 10/11, x64; requires an installed Edge, Chrome or Brave for the app window.
 
 ## Install (one file)
 
-1. Download **`FokusZeit-Setup.exe`** from the [Releases page](https://github.com/MTYOURMIND/FokusZeit/releases) once the first release is published.
+1. Download **`FokusZeit-Setup.exe`** from the [Releases page](https://github.com/MTYOURMIND/FokusZeit/releases).
 2. Run the setup file once. It will install to `%LOCALAPPDATA%\Programs\FokusZeit\FokusZeit.exe` and create **FokusZeit** shortcuts on the **Desktop** and in the **Start menu**.
 3. FokusZeit opens when installation completes. No administrator permissions, account, or separate updater are required.
 
@@ -24,6 +26,10 @@ The installer upgrades an existing app in the standard installation location aut
 After a release is published to the `MTYOURMIND/FokusZeit` repository, installed copies can check the latest public GitHub Release on startup and download a newer `FokusZeit-Setup.exe` **only when the timer is paused**. FokusZeit verifies the file size and SHA-256 digest supplied in the GitHub Release API, and then runs the same installer automatically. It will never interrupt a running focus session. If the network is down, it simply runs offline and tries again on a later launch.
 
 Updates cannot operate before a public repository and an appropriately named GitHub Release exist. The app is unsigned; on some PCs Microsoft Defender SmartScreen may show an unknown publisher warning. Do not disable SmartScreen system-wide.
+
+## Visual clarity in v1.4.3
+
+The footer now uses readable 12–13px text instead of tiny 9–10px captions, with improved contrast and native text rendering. A refined vector stopwatch icon is rasterized individually at **9 Windows sizes (16–256px)** and embedded in both the main EXE and installer. Windows PerMonitorV2 awareness is retained; the CSS is verified at several viewport sizes and 100%, 125%, 150% and 200% display scaling. The original minimal interface is unchanged. See [v1.4.3 release notes](RELEASE_NOTES_1.4.3.md).
 
 ## Features
 
@@ -55,11 +61,11 @@ This builds:
 
 You can also build from Linux/macOS with a cross-compiling Go toolchain; see `scripts/build_release.sh`.
 
-Run tests with `go test ./...`. The production asset route is covered by `TestEveryShippedFrontendAssetIsServedByRealRouter` to prevent the former 1.4.1 blank/stuck interface regression. A live-backend browser integration test is available as `python qa/production_asset_ui_e2e.py`. Windows shortcuts, SmartScreen, and live self-update still require verification on a real Windows machine prior to a public production release.
+Run tests with `go test ./...` (including nine icon/resource consistency checks). The production asset route is covered by `TestEveryShippedFrontendAssetIsServedByRealRouter` to prevent the former 1.4.1 blank/stuck interface regression. Live-backend browser regression suites: `python qa/production_asset_ui_e2e.py` and `python qa/visual_scaling_check.py` (requires Chromium and Playwright). Windows shortcuts, SmartScreen, and live self-update still require verification on a real Windows machine prior to a public production release.
 
-## Publish under MTYOURMIND
+## Releases under MTYOURMIND
 
-Create the **public** repository **`MTYOURMIND/FokusZeit`**, upload this source tree and push a version tag. GitHub Actions (`.github/workflows/release.yml`) builds and attaches `FokusZeit-Setup.exe` to the corresponding release automatically. See [docs/RELEASING.md](docs/RELEASING.md) for exact commands and a checklist. The remote repository and release must actually exist for the app's auto-updater to work.
+The public repository is **`MTYOURMIND/FokusZeit`**. Release automation builds a self-contained Windows installer whenever a version tag is pushed. GitHub Actions (`.github/workflows/release.yml`) builds and attaches `FokusZeit-Setup.exe` to the corresponding release automatically. See [docs/RELEASING.md](docs/RELEASING.md) for exact commands and a checklist. Updates are published as versioned GitHub Releases with SHA-256 checksums.
 
 ## License
 
