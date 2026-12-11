@@ -22,10 +22,12 @@ func nativeBrandTaskbarWindow() {
 	defer timeout.Stop()
 	for {
 		if nativeBrandForegroundWindow() {
-			// Chromium might set its default/favicon icon during page load.
-			// Refresh the same validated window once after startup settles.
-			time.Sleep(1200 * time.Millisecond)
-			_ = nativeBrandForegroundWindow()
+			// Chromium can change the HWND icon at different startup stages.
+			// Reapply twice after the first successful validation (not forever).
+			for _, pause := range []time.Duration{1200 * time.Millisecond, 2000 * time.Millisecond} {
+				time.Sleep(pause)
+				_ = nativeBrandForegroundWindow()
+			}
 			return
 		}
 		select {

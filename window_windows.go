@@ -185,6 +185,10 @@ func desktopWindowControl(clientID, expectedTitle, mode string, alwaysOnTop bool
 		rollback()
 		return result, err
 	}
+	// Re-apply on a verified user window interaction: Chrome may replace its
+	// window icon after startup when the favicon arrives. Do not fail the
+	// timer/mini-window operation solely if Windows rejects the icon message.
+	_ = nativeSetAppWindowIcon(foreground)
 	return WindowResult{Supported: true, Mode: window.Mode, AlwaysOnTop: nativeIsTopmost(foreground)}, nil
 }
 
@@ -203,7 +207,12 @@ func closeDesktopWindows() {
 }
 
 func nativeAppTitle(title string) bool {
-	return strings.HasSuffix(strings.ToLower(strings.TrimSpace(title)), " – fokuszeit")
+	// The web UI uses the EM dash (U+2014) in the live caption, while
+	// older versions used EN dash (U+2013). A mismatched dash prevented
+	// nativeValidateWindow from recognizing its own Chromium app window,
+	// silently disabling WM_SETICON and making the taskbar icon blurry.
+	value := strings.ToLower(strings.TrimSpace(title))
+	return strings.HasSuffix(value, " — fokuszeit") || strings.HasSuffix(value, " – fokuszeit")
 }
 
 func nativeUndecorateTitle(title string) string {

@@ -71,7 +71,7 @@ func TestHighDPIManifestAndVersionMetadata(t *testing.T) {
 	if !bytes.Contains(manifest, []byte("PerMonitorV2")) {
 		t.Fatal("Windows PerMonitorV2 DPI awareness missing")
 	}
-	if !bytes.Contains(manifest, []byte("1.4.4.0")) {
+	if !bytes.Contains(manifest, []byte("1.4.5.0")) {
 		t.Fatal("old app manifest version")
 	}
 	for _, name := range []string{"resource_windows_amd64.syso", "cmd/fokuszeit-setup/resource_windows_amd64.syso"} {
@@ -79,10 +79,10 @@ func TestHighDPIManifestAndVersionMetadata(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !bytes.Contains(b, []byte("1.4.4.0")) {
+		if !bytes.Contains(b, []byte("1.4.5.0")) {
 			t.Fatalf("%s still contains old manifest", name)
 		}
-		version := []byte{'1', 0, '.', 0, '4', 0, '.', 0, '4', 0}
+		version := []byte{'1', 0, '.', 0, '4', 0, '.', 0, '5', 0}
 		if bytes.Count(b, version) != 2 {
 			t.Fatalf("%s VERSIONINFO version is stale", name)
 		}

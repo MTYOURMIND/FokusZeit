@@ -12,7 +12,7 @@ pairs=re.findall(r"loc\(\s*(['\"])((?:(?!\1).)*?)\1\s*,\s*(['\"])((?:(?!\3).)*?)
 for _,de,_,en in pairs:source[de]=en
 source.update({
   'Lernplan öffnen':'Open tasks','Status':'Status','Deadline':'Deadline',
-  'FokusZeit 1.4':'FokusZeit 1.4.4','FokusZeit 1.4.3':'FokusZeit 1.4.4','FokusZeit 1.4.4':'FokusZeit 1.4.4',
+  'FokusZeit 1.4':'FokusZeit 1.4.5','FokusZeit 1.4.3':'FokusZeit 1.4.5','FokusZeit 1.4.4':'FokusZeit 1.4.5','FokusZeit 1.4.5':'FokusZeit 1.4.5',
   '0 Min.':'0 min','Min.':'min',
 })
 records={}
