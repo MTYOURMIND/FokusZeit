@@ -1,0 +1,57 @@
+name: Publish FokusZeit v1.4.5
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v1.4.5.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Prepare temporary embedded payload for Windows test compilation
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cmd/fokuszeit-setup/payload | Out-Null
+          [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'cmd/fokuszeit-setup/payload/FokusZeit.exe'), [byte[]](0x4D,0x5A))
+      - name: Run Windows unit and integration tests
+        shell: pwsh
+        run: go test ./...
+      - name: Verify root cause and native assets
+        shell: pwsh
+        run: |
+          if (-not (Select-String -Path main.go -SimpleMatch 'const appVersion = "1.4.5"')) { throw 'Wrong app version' }
+          if (-not (Select-String -Path cmd/fokuszeit-setup/main_windows.go -SimpleMatch 'const version = "1.4.5"')) { throw 'Wrong setup version' }
+          if (-not (Select-String -Path window_windows.go -SimpleMatch '" — fokuszeit"')) { throw 'Native live-caption fix missing' }
+          if (-not (Test-Path window_title_windows_test.go)) { throw 'Windows native caption regression test missing' }
+          if (-not (Test-Path web/favicon-v145.ico)) { throw 'Updated browser taskbar favicon missing' }
+          if (-not (Test-Path web/icon-v145-16.png)) { throw 'Native 16px icon missing' }
+          if (-not (Test-Path web/icon-v145-24.png)) { throw 'Native 24px icon missing' }
+          if (-not (Test-Path web/icon-v145-32.png)) { throw 'Native 32px icon missing' }
+      - name: Build production Windows installer
+        shell: pwsh
+        run: ./build_windows.ps1
+      - name: Verify Windows installer SHA-256
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash -LiteralPath dist/FokusZeit-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expected = ((Get-Content dist/SHA256SUMS.txt -Raw).Split(' ')[0]).Trim().ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Installer SHA-256 mismatch' }
+      - name: Publish v1.4.5 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.4.5
+          target_commitish: main
+          name: FokusZeit v1.4.5
+          body_path: RELEASE_NOTES_1.4.5.md
+          draft: false
+          prerelease: false
+          files: |
+            dist/FokusZeit-Setup.exe
+            dist/SHA256SUMS.txt
