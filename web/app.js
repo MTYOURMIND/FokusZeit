@@ -997,7 +997,8 @@
     if (state.timer.completed) { beginReset('finish'); return; }
     ensureAudio();
     try { await action(state.timer.running ? 'pause' : 'start'); } catch { /* visible error from action */ }
-  });  $('#reset-timer').addEventListener('click', () => beginReset('reset'));
+  });
+  $('#reset-timer').addEventListener('click', () => beginReset('reset'));
   $('#finish-session').addEventListener('click', () => beginReset('finish'));
   $('#next-phase').addEventListener('click', async () => {
     try { ensureAudio(); await action('next'); $('#completion-notice').hidden = true; } catch { /* visible error from action */ }
