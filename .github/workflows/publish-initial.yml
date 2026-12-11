@@ -1,0 +1,38 @@
+name: Publish FokusZeit v1.4.2 (first release)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-initial.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Prepare temporary embedded installer payload for Windows tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cmd/fokuszeit-setup/payload | Out-Null
+          [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'cmd/fokuszeit-setup/payload/FokusZeit.exe'), [byte[]](0x4D, 0x5A))
+      - name: Run tests
+        shell: pwsh
+        run: go test ./...
+      - name: Build Windows installer
+        shell: pwsh
+        run: ./build_windows.ps1
+      - name: Publish v1.4.2 with installer and checksum
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.4.2
+          target_commitish: main
+          name: FokusZeit v1.4.2
+          generate_release_notes: true
+          files: |
+            dist/FokusZeit-Setup.exe
+            dist/SHA256SUMS.txt
