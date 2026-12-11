@@ -12,6 +12,11 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      - name: Prepare temporary embedded installer payload for Windows tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cmd/fokuszeit-setup/payload | Out-Null
+          [System.IO.File]::WriteAllBytes((Join-Path (Get-Location) 'cmd/fokuszeit-setup/payload/FokusZeit.exe'), [byte[]](0x4D, 0x5A))
       - name: Test
         shell: pwsh
         run: go test ./...
@@ -20,7 +25,7 @@ jobs:
         run: |
           $tag='${{ github.ref_name }}'
           if ($tag -ne 'v1.4.2') { throw "Source version 1.4.2 does not match $tag. Update version constants before tagging." }
-      - name: Build signed-by-checksum installer
+      - name: Build Windows installer
         shell: pwsh
         run: ./build_windows.ps1
       - name: Publish release and binary
