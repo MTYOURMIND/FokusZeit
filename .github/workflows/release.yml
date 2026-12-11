@@ -1,0 +1,33 @@
+name: GitHub Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test
+        shell: pwsh
+        run: go test ./...
+      - name: Verify version tag matches source
+        shell: pwsh
+        run: |
+          $tag='${{ github.ref_name }}'
+          if ($tag -ne 'v1.4.2') { throw "Source version 1.4.2 does not match $tag. Update version constants before tagging." }
+      - name: Build signed-by-checksum installer
+        shell: pwsh
+        run: ./build_windows.ps1
+      - name: Publish release and binary
+        uses: softprops/action-gh-release@v2
+        with:
+          name: FokusZeit ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/FokusZeit-Setup.exe
+            dist/SHA256SUMS.txt

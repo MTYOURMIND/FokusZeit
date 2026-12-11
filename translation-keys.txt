@@ -1,0 +1,238 @@
+0 open
+0 sessions
+25 min focus · 5 min break · 4 rounds
+< 1 min
+A clear task makes it easier to begin.
+A random local ID for this installation. No hardware identifiers are collected.
+A short, gentle chime
+Add
+Add task
+After a Pomodoro break
+After a Pomodoro focus session
+All
+All dates
+Always on top
+Always on top is available only in the Windows app.
+App closed.
+Appearance
+Apply custom duration
+Autosaved
+Backup is too large. Choose a FokusZeit JSON file up to 15 MB.
+Backup restored. Your timer stays paused.
+Break finished. Ready?
+Breathe. Take your time.
+CLEAR YOUR MIND
+CONFIRMATION 1 OF 2
+CONFIRMATION 2 OF 2
+Cancel
+Change
+Change daily goal in settings
+Changes take effect in your next session. Your current timer will not reset.
+Choose your language. English is the default on new installations.
+Close settings
+Closed — FokusZeit
+Completed
+Completed sessions appear here. Your focus minutes are counted while the timer runs.
+Completed. Start a new session when you are ready.
+Connecting to FokusZeit …
+Connecting …
+Connection lost. The display is paused while FokusZeit reconnects.
+Continue
+Custom duration in minutes
+DELETE TASK
+Daily goal
+Daily goal reached. Take a well-earned break.
+Dark
+Date
+Delete task
+Delete task?
+Device ID
+Disable always on top
+Dismiss notification
+Done
+Elapsed
+Exit focus view
+Expand
+Expand (M or Esc)
+Expand to the normal window
+Export CSV
+Export backup
+FOCUS
+Filter tasks
+Finish now?
+Finish session
+Finish session?
+Focus
+Focus on this moment.
+Focus time that adds up.
+Focus view
+Focus view (F)
+FokusZeit 1.4 · MTYOURMIND
+FokusZeit — Open timer
+FokusZeit — Study Timer
+High
+Keep a formula, jot down a question, or capture an idea …
+
+This space is yours.
+Keep window on top
+LONG BREAK
+Language
+Last 100 sessions. The CSV export includes all entries.
+Last 7 days
+Last saved
+Light
+Long break
+Low
+Main navigation
+Match system
+Mini view active. You can resize the window manually.
+Mini window
+Mini window (M)
+Minutes
+Mode and duration stay fixed for this session.
+New session
+New study task
+No time limit. Every focused moment counts.
+Normal
+Normal view active. You can resize the window manually.
+Not saved yet
+Note
+Notes are saved as you type.
+ONE STEP AT A TIME
+Offline
+One step at a time.
+Only active study time. Breaks are not counted.
+Only the current timer position will reset. Tasks, notes and statistics will be preserved.
+Open
+Open settings
+Open when signing into Windows
+Pause
+Pause, close the window or shut down: your saved progress will be here when you return.
+Paused
+Paused. Your progress is safe.
+Phase complete. Your time is saved.
+Plan tasks
+Play a sound at the end of a phase
+Please select a valid FokusZeit backup.
+Please wait while FokusZeit reconnects.
+Pomodoro progress
+Priority
+Quit app
+Quitting pauses the timer and saves your progress.
+RESTORE 1 OF 2
+RESTORE 2 OF 2
+ROUND
+Ready for your next step.
+Ready when you are.
+Reconnecting …
+Remaining
+Reset
+Reset now?
+Reset timer
+Reset timer with two confirmations
+Reset timer?
+Restore backup
+Restore backup?
+Restore now?
+Resume
+Round
+Rounds
+Rounds until long break
+SHORT BREAK
+Save
+Save error
+Save failed
+Save failed.
+Saved
+Saving …
+Settings
+Settings saved.
+Short break
+Small steps add up.
+Sound & appearance
+Space to focus.
+Spacebar
+Start
+Start / Pause
+Start break
+Start breaks automatically
+Start focus
+Start the next focus session automatically
+Starting is progress.
+Statistics
+Stopwatch
+Stored locally on your PC
+Study
+Study intervals
+Study time
+Study time over the last seven days
+Study timer
+Subject / Goal
+Subject or focus goal
+Task details …
+Tasks
+Test sound
+The timer will reset to its initial duration. Your already recorded focus time stays in statistics.
+This file is not a valid backup.
+This task will be removed from your plan.
+Thoughts & notes
+Time remaining
+Time to focus.
+Timer mode
+Timer progress
+Timer, tasks, notes and history will be restored. The timer stays paused.
+Today
+Total
+Up next
+Volume
+Well done.
+Well done. Session complete.
+What would you like to accomplish?
+Window control is currently unavailable.
+Windows startup
+YOUR COUNTDOWN
+YOUR PROGRESS
+YOUR RHYTHM
+YOUR STUDY TIME
+Yes, finish session
+Yes, reset timer
+Yes, restore backup
+You can close this window.
+Your break is over.
+Your current progress will be replaced with this backup. FokusZeit saves a backup of the existing state first.
+Your current session will end and remain in history. The new timer will not start automatically.
+Your current timer position will reset. Your study time remains in statistics.
+Your data
+Your first session awaits.
+Your focus session is complete.
+Your focus time is saved. Take a breath.
+Your goal
+Your goal: 120 min
+Your latest notes are not saved yet. Try exporting again after they are saved.
+Your next small step is ready.
+Your notes
+Your progress could not be saved
+Your progress is safe.
+Your progress is saved.
+Your session will be saved in history. The timer will then be ready for a new session.
+Your sessions
+Your tasks.
+Your timer always opens paused.
+Your timer opens paused. Reset always requires two confirmations.
+Your timer, tasks, notes and history stay on this PC. A backup includes your full progress.
+active session
+and
+hr
+mark complete
+mark incomplete
+milliseconds
+min
+min break
+min focus
+min studied
+min until your daily goal
+of
+rounds
+session
+sessions
+time

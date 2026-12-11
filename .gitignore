@@ -1,0 +1,10 @@
+# Generated binaries and build payload
+/dist/
+/cmd/fokuszeit-setup/payload/FokusZeit.exe
+*.exe
+*.bak
+*.tmp
+*.log
+# Local development artifacts
+/.vscode/
+/.idea/
