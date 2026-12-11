@@ -25,7 +25,7 @@ jobs:
         shell: pwsh
         run: |
           $tag = '${{ github.ref_name }}'
-          if ($tag -ne 'v1.4.3') { throw "Expected v1.4.3, got $tag. Update the release script for future versions." }
+          if ($tag -ne 'v1.4.4') { throw "Expected v1.4.4, got $tag. Update the release script for future versions." }
       - name: Build checksum-verified Windows installer
         shell: pwsh
         run: ./build_windows.ps1
@@ -33,7 +33,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: FokusZeit ${{ github.ref_name }}
-          body_path: RELEASE_NOTES_1.4.3.md
+          body_path: RELEASE_NOTES_1.4.4.md
           files: |
             dist/FokusZeit-Setup.exe
             dist/SHA256SUMS.txt

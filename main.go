@@ -27,7 +27,7 @@ import (
 //go:embed web/*
 var webFiles embed.FS
 
-const appVersion = "1.4.3"
+const appVersion = "1.4.4"
 
 type runtimeInfo struct {
 	URL        string `json:"url"`
@@ -363,7 +363,7 @@ func (a *appServer) routes() http.Handler {
 			return
 		}
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "app.css" && name != "app.js" && name != "locale.js" && name != "favicon.svg" {
+		if name != "app.css" && name != "app.js" && name != "locale.js" && name != "favicon-v144.ico" && name != "icon-v144-32.png" && name != "icon-v144-48.png" && name != "icon-v144-256.png" {
 			http.NotFound(w, r)
 			return
 		}

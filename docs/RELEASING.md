@@ -12,11 +12,11 @@ This repo is configured to build a Windows installer on GitHub Actions. Publishi
    git init
    git branch -M main
    git add .
-   git commit -m "Initial public release of FokusZeit 1.4.3"
+   git commit -m "Initial public release of FokusZeit 1.4.4"
    git remote add origin https://github.com/MTYOURMIND/FokusZeit.git
    git push -u origin main
-   git tag v1.4.3
-   git push origin v1.4.3
+   git tag v1.4.4
+   git push origin v1.4.4
    ```
 
 4. The **GitHub Release** workflow compiles `FokusZeit-Setup.exe`, checks SHA-256, runs tests, and uploads the finished EXE to **Releases**.

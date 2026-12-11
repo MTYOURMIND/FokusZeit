@@ -180,11 +180,11 @@
 @media(max-width:850px){.task-form-extended{grid-template-columns:1fr 1fr}.task-form-extended>#task-input{grid-column:1/-1}.task-form-extended .task-field-note{grid-column:1/-1}}
 @media(max-width:480px){.planner-summary{grid-template-columns:repeat(2,1fr)}.task-form-extended{grid-template-columns:1fr}.task-form-extended .task-field-note{grid-column:auto}.task-edit-form{grid-template-columns:1fr}}
 
-/* FokusZeit 1.4.3 — optical clarity on Windows desktop / high-DPI displays.
+/* FokusZeit 1.4.4 — optical clarity on Windows desktop / high-DPI displays.
  * The previous footer was 10px (9px in short windows), making small text
  * look jagged. Text now remains a readable physical size at native scaling.
  */
-:root { --footer-ink: #435c50; }
+:root { --footer-ink: #34493f; }
 :root[data-theme="dark"] { --footer-ink: #c8d7cd; }
 .app-footer {
   margin: 24px 0 16px;
@@ -197,7 +197,7 @@
   gap: 10px 24px;
   color: var(--footer-ink);
   font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0;
@@ -209,13 +209,13 @@
 .brand-caption { font-size: 12px; }
 .small-muted { font-size: 12px; }
 @media (min-width: 791px) and (max-height: 900px) {
-  .app-footer { font-size: 12.5px; margin: 15px 0 11px; padding-top: 10px; min-height: 38px; }
+  .app-footer { font-size: 14px; margin: 15px 0 11px; padding-top: 10px; min-height: 38px; }
 }
 @media (max-width: 790px) {
-  .app-footer { font-size: 12.5px; flex-wrap: wrap; gap: 5px 14px; margin: 16px 0 10px; }
+  .app-footer { font-size: 14px; flex-wrap: wrap; gap: 5px 14px; margin: 16px 0 10px; }
 }
 @media (max-width: 440px) {
-  .app-footer { font-size: 12px; line-height: 1.5; }
+  .app-footer { font-size: 13px; line-height: 1.5; }
   .app-footer .footer-dot { margin-inline: 4px; }
   .brand-caption { font-size: 11px; }
 }

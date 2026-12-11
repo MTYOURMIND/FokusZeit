@@ -73,6 +73,9 @@ func markDesktopBrowserLaunch(executable string) {
 	nativeBrowserImages[strings.ToLower(filepath.Clean(executable))] = true
 	nativeWindowsMu.Unlock()
 	nativeDesktopSupported.Store(true)
+	// The taskbar belongs to the Chromium app-mode window, not the Go EXE.
+	// Set the actual window icon after Chromium creates the window.
+	go nativeBrandTaskbarWindow()
 }
 
 func markDesktopFallbackLaunch() { nativeDesktopSupported.Store(false) }

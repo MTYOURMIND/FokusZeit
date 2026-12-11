@@ -7,8 +7,8 @@ from playwright.sync_api import sync_playwright
 from production_asset_ui_e2e import BINARY,BROWSER,LiveApp,render_browser
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'dist/visual-1.4.3-desktop.png'
-PREVIEW=ROOT/'docs/FokusZeit-v1.4.3.png'
+OUT=ROOT/'dist/visual-1.4.4-desktop.png'
+PREVIEW=ROOT/'docs/FokusZeit-v1.4.4.png'
 
 def run():
     checks=[]

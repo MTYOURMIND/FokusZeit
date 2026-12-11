@@ -1,13 +1,13 @@
 # FokusZeit
 
-![FokusZeit v1.4.3 desktop preview](docs/FokusZeit-v1.4.3.png)
+![FokusZeit v1.4.4 desktop preview](docs/FokusZeit-v1.4.4.png)
 
 **A calm, offline-first focus timer and task planner for Windows, by MTYOURMIND.**
 
 FokusZeit puts your timer first. It includes a countdown, stopwatch, Pomodoro mode, a mini window with always-on-top, notes, deadline-based tasks, a history of your focus sessions, and backup/restore. There are no accounts, subscriptions, advertisements, group features, or online service requirements for daily use.
 
 **Publisher:** MTYOURMIND  
-**Current version:** 1.4.3  
+**Current version:** 1.4.4  
 **Interface language on a fresh install:** English; six-language interface with immediate preview, Save to persist, Cancel to restore your previous selection.  
 **Windows:** Windows 10/11, x64; requires an installed Edge, Chrome or Brave for the app window.
 
@@ -27,9 +27,9 @@ After a release is published to the `MTYOURMIND/FokusZeit` repository, installed
 
 Updates cannot operate before a public repository and an appropriately named GitHub Release exist. The app is unsigned; on some PCs Microsoft Defender SmartScreen may show an unknown publisher warning. Do not disable SmartScreen system-wide.
 
-## Visual clarity in v1.4.3
+## Visual clarity (v1.4.4)
 
-The footer now uses readable 12–13px text instead of tiny 9–10px captions, with improved contrast and native text rendering. A refined vector stopwatch icon is rasterized individually at **9 Windows sizes (16–256px)** and embedded in both the main EXE and installer. Windows PerMonitorV2 awareness is retained; the CSS is verified at several viewport sizes and 100%, 125%, 150% and 200% display scaling. The original minimal interface is unchanged. See [v1.4.3 release notes](RELEASE_NOTES_1.4.3.md).
+The footer now uses readable 12–13px text instead of tiny 9–10px captions, with improved contrast and native text rendering. A refined vector stopwatch icon is rasterized individually at **9 Windows sizes (16–256px)** and embedded in both the main EXE and installer. Windows PerMonitorV2 awareness is retained; the CSS is verified at several viewport sizes and 100%, 125%, 150% and 200% display scaling. The original minimal interface is unchanged. In v1.4.4, Chromium app-mode also uses the same high-resolution icon as the executable, and the redundant footer slogan has been removed. See [v1.4.4 release notes](RELEASE_NOTES_1.4.4.md).
 
 ## Features
 
