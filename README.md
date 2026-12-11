@@ -7,7 +7,7 @@
 FokusZeit puts your timer first. It includes a countdown, stopwatch, Pomodoro mode, a mini window with always-on-top, notes, deadline-based tasks, a history of your focus sessions, and backup/restore. There are no accounts, subscriptions, advertisements, group features, or online service requirements for daily use.
 
 **Publisher:** MTYOURMIND  
-**Current version:** 1.4.5  
+**Current version:** 1.4.6  
 **Interface language on a fresh install:** English; six-language interface with immediate preview, Save to persist, Cancel to restore your previous selection.  
 **Windows:** Windows 10/11, x64; requires an installed Edge, Chrome or Brave for the app window.
 
@@ -71,6 +71,6 @@ The public repository is **`MTYOURMIND/FokusZeit`**. Release automation builds a
 
 [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for third-party notices.
 
-## Windows taskbar icon hotfix (v1.4.5)
+## Windows taskbar / desktop icon parity (v1.4.6)
 
-The previous `WM_SETICON` implementation could not recognize the actual Chromium caption because it checked the wrong dash character. Version 1.4.5 fixes the native window title match, applies the native DPI-sized icon to the verified browser window, and ships individually drawn, pixel-aligned 16/20/24/32/40 px taskbar icon layers. The larger desktop artwork is unchanged. If an old pinned icon remains, unpin it, close the app, install v1.4.5 and pin again. See [release notes](RELEASE_NOTES_1.4.5.md).
+Version 1.4.5's special pixel-drawn small icons looked different from the desktop shortcut. **Version 1.4.6 removes the separate taskbar artwork.** The existing 256px desktop icon is the single source for every smaller, antialiased icon size. The EXE, setup, browser favicon and native Win32 window icon all use the same stopwatch design. The native window title fix is retained. If an old pinned icon remains, unpin it, close the app, install v1.4.6 and pin again. See [release notes](RELEASE_NOTES_1.4.6.md).

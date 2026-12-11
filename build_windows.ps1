@@ -1,4 +1,4 @@
-# FokusZeit 1.4.5 - one-click Windows installer by MTYOURMIND
+# FokusZeit 1.4.6 - one-click Windows installer by MTYOURMIND
 # Run from the repository root after installing Go 1.23 or newer.
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot

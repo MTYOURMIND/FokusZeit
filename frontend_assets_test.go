@@ -70,12 +70,12 @@ func TestBrowserTaskbarFaviconIsVersionedHighResolution(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ico := apiRequest(a, handler, http.MethodGet, "/favicon-v145.ico", "")
+	ico := apiRequest(a, handler, http.MethodGet, "/favicon-v146.ico", "")
 	if ico.Code != http.StatusOK || !bytes.Equal(ico.Body.Bytes(), icon) {
 		t.Fatalf("browser favicon not identical to EXE icon: status %d", ico.Code)
 	}
 	for _, size := range []int{16, 20, 24, 32, 40, 48, 256} {
-		name := fmt.Sprintf("icon-v145-%d.png", size)
+		name := fmt.Sprintf("icon-v146-%d.png", size)
 		if !strings.Contains(html, "href=\"/"+name+"\"") {
 			t.Fatalf("missing %s link", name)
 		}
@@ -88,7 +88,7 @@ func TestBrowserTaskbarFaviconIsVersionedHighResolution(t *testing.T) {
 			t.Fatalf("%s not a real %dpx icon: %+v %v", name, size, config, err)
 		}
 	}
-	if res := apiRequest(a, handler, http.MethodGet, "/favicon-v144.ico", ""); res.Code != http.StatusNotFound {
+	if res := apiRequest(a, handler, http.MethodGet, "/favicon-v145.ico", ""); res.Code != http.StatusNotFound {
 		t.Fatal("unlisted icon unexpectedly served")
 	}
 }
